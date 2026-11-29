@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Equalis-Rainbow">
+  <rect width="64" height="64" rx="14" fill="#1B1B1B"/>
+  <g fill="none" stroke-width="4.5" stroke-linecap="round">
+    <path d="M14 44a18 18 0 0 1 36 0" stroke="#E63946"/>
+    <path d="M19 44a13 13 0 0 1 26 0" stroke="#F4820B"/>
+    <path d="M24 44a8 8 0 0 1 16 0" stroke="#F7C948"/>
+    <path d="M29 44a3 3 0 0 1 6 0" stroke="#2A9D6F"/>
+  </g>
+  <circle cx="32" cy="50" r="2.5" fill="#F7F1E3"/>
+</svg>

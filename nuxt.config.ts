@@ -1,9 +1,16 @@
-// Nuxt configuration for Equalis-Rainbow.
-// Deployment target is Cloudflare Pages, so Nitro uses the `cloudflare_pages`
-// preset and `nitro-cloudflare-dev` emulates D1, R2 and KV during development.
+// The Vite configuration is where Tailwind CSS v4 is registered as a plugin.
+// Keeping it here (rather than in a Nuxt module) avoids an extra dependency and
+// keeps the build graph small.
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', 'nitro-cloudflare-dev'],
+
+  css: ['~/assets/css/main.css'],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
 
   components: [{ path: '~/components', pathPrefix: false }],
 
@@ -16,6 +23,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#f7f1e3' },
         { name: 'color-scheme', content: 'light' },
       ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
   },
 

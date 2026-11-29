@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+@import '@fontsource/archivo-black/400.css';
+
+/*
+  Equalis-Rainbow design tokens.
+
+  The palette and typography follow the community's printed campaign posters:
+  warm paper, heavy black ink, one strong red accent, and a rainbow arc that
+  stands for the whole spectrum of people this community is for.
+*/
+@theme {
+  --color-paper: #f7f1e3;
+  --color-paper-deep: #efe6d2;
+  --color-ink: #1b1b1b;
+  --color-ink-soft: #4a4a46;
+  --color-ink-faint: #7b776d;
+  --color-accent: #d62828;
+  --color-accent-deep: #a81f1f;
+
+  --color-rainbow-red: #e63946;
+  --color-rainbow-orange: #f4820b;
+  --color-rainbow-yellow: #f7c948;
+  --color-rainbow-green: #2a9d6f;
+  --color-rainbow-blue: #2b6cb0;
+  --color-rainbow-violet: #6b46a8;
+
+  --font-display: 'Archivo Black', 'Noto Sans SC', 'Noto Sans HK', 'Noto Sans TC',
+    'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  --font-body: 'Noto Sans SC', 'Noto Sans HK', 'Noto Sans TC', 'Hiragino Sans',
+    'Yu Gothic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 0.75rem;
+
+  --shadow-card: 0 1px 0 0 rgb(27 27 27 / 0.08), 0 12px 28px -18px rgb(27 27 27 / 0.45);
+  --shadow-raised: 0 2px 0 0 rgb(27 27 27 / 0.12), 0 22px 44px -26px rgb(27 27 27 / 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    /* A very light paper grain keeps large empty areas from looking flat. */
+    background-image: radial-gradient(rgb(27 27 27 / 0.045) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-rainbow-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-rainbow-yellow);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Primary action: solid ink, like a stamp on paper. */
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-ink);
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    color: var(--color-paper);
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+
+  .btn-ink:hover {
+    background-color: #000;
+    transform: translateY(-1px);
+  }
+
+  .btn-ink:active {
+    transform: translateY(0);
+  }
+
+  /* Secondary action: red outline, used for the one thing that matters most. */
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    transition: transform 150ms ease, background-color 150ms ease;
+  }
+
+  .btn-accent:hover {
+    background-color: var(--color-accent-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    border: 1.5px solid rgb(27 27 27 / 0.25);
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .btn-quiet:hover {
+    border-color: var(--color-ink);
+    background-color: rgb(27 27 27 / 0.04);
+  }
+
+  .card {
+    border-radius: var(--radius-card);
+    border: 1.5px solid rgb(27 27 27 / 0.14);
+    background-color: rgb(255 253 246 / 0.75);
+    box-shadow: var(--shadow-card);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1.5px solid rgb(27 27 27 / 0.22);
+    background-color: rgb(255 253 246 / 0.9);
+    padding: 0.65rem 0.85rem;
+    color: var(--color-ink);
+  }
+
+  .field:focus {
+    border-color: var(--color-ink);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(43 108 176 / 0.25);
+  }
+
+  .prose-community :where(p, ul, ol) {
+    margin-block: 0.75rem;
+  }
+
+  .prose-community :where(ul) {
+    list-style: disc;
+    padding-inline-start: 1.4rem;
+  }
+
+  .prose-community :where(ol) {
+    list-style: decimal;
+    padding-inline-start: 1.4rem;
+  }
+
+  .prose-community :where(a) {
+    color: var(--color-rainbow-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
