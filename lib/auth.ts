@@ -25,6 +25,10 @@ export function createAuth(env: CloudflareBindings) {
      * covers the addresses a person can reach the same deployment on while
      * developing or previewing it: the local dev server, which runs on a port of
      * its own, and `wrangler pages dev`, which serves the build over plain http.
+     *
+     * Both entries are needed in production too: the auth client and the session
+     * have to agree on where cookies live, which fails when a tab is opened on
+     * `localhost` but the auth endpoint answers from `BETTER_AUTH_URL`.
      */
     trustedOrigins: [
       'https://equalis-rainbow.zitzhen.cn',
