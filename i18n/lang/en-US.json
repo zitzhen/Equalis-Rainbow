@@ -1,0 +1,35 @@
+{
+  "common": {
+    "tagline": "A place where you can safely say what happened"
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "home": {
+    "latestTitle": "Latest stories"
+  },
+  "post": {
+    "supportCount": "no hugs yet | {count} hug | {count} hugs"
+  },
+  "auth": {
+    "signInTitle": "Sign in"
+  },
+  "guidelines": {
+    "title": "Community guidelines"
+  },
+  "support": {
+    "title": "Get support"
+  },
+  "about": {
+    "title": "About Equalis-Rainbow"
+  },
+  "report": {
+    "title": "Report content"
+  },
+  "admin": {
+    "empty": "There are no reports waiting right now."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found"
+  }
+}
