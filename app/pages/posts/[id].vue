@@ -69,5 +69,21 @@ useHead(() => ({
         </li>
       </ul>
     </header>
+
+    <footer class="mt-8 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-5">
+      <ReactionButton
+        :post-id="post.id"
+        :count="post.hugCount"
+        :active="post.hasHugged"
+      />
+      <NuxtLink
+        :to="localePath(`/report?target=post&id=${post.id}`)"
+        class="btn-quiet text-sm"
+      >
+        {{ t('post.report') }}
+      </NuxtLink>
+    </footer>
+
+    <CommentSection :post-id="post.id" />
   </article>
 </template>
