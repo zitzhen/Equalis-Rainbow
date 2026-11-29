@@ -32,7 +32,7 @@ The site is built around one sentence:
 
 ## Languages
 
-The interface is available in six locales:
+The interface is available in seven locales:
 
 | Code    | Language              |
 | ------- | --------------------- |
@@ -42,6 +42,7 @@ The interface is available in six locales:
 | `yue`   | 粵語                  |
 | `pt-BR` | Português (Brasil)    |
 | `jp`    | 日本語                |
+| `en-US` | English               |
 
 Post content is not translated. Instead every post declares the language it was
 written in, and the feed can be filtered by that declaration.
@@ -58,7 +59,7 @@ written in, and the feed can be filtered by that declaration.
 - [Drizzle ORM](https://orm.drizzle.team) with generated SQL migrations.
 - [Tailwind CSS v4](https://tailwindcss.com) for styling, with a small set of
   design tokens: warm paper, black ink, one red accent and a rainbow arc.
-- [@nuxtjs/i18n](https://i18n.nuxtjs.org) for the six locales.
+- [@nuxtjs/i18n](https://i18n.nuxtjs.org) for the seven locales.
 
 ## Running it locally
 

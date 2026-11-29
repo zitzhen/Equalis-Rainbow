@@ -48,6 +48,7 @@ export default defineNuxtConfig({
       { code: 'yue', language: 'yue', name: '粵語', file: 'yue.json' },
       { code: 'pt-BR', language: 'pt-BR', name: 'Português (Brasil)', file: 'pt-BR.json' },
       { code: 'jp', language: 'ja', name: '日本語', file: 'jp.json' },
+      { code: 'en-US', language: 'en-US', name: 'English', file: 'en-US.json' },
     ],
     detectBrowserLanguage: {
       useCookie: true,

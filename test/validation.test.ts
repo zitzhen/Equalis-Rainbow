@@ -31,8 +31,12 @@ describe('post input', () => {
     expect(postInputSchema.safeParse({ ...valid, body: 'x'.repeat(8001) }).success).toBe(false)
   })
 
+  it('accepts English', () => {
+    expect(postInputSchema.parse({ ...valid, language: 'en-US' }).language).toBe('en-US')
+  })
+
   it('rejects a language the site does not speak', () => {
-    expect(postInputSchema.safeParse({ ...valid, language: 'en' }).success).toBe(false)
+    expect(postInputSchema.safeParse({ ...valid, language: 'fr' }).success).toBe(false)
   })
 
   it('rejects an unknown post kind', () => {

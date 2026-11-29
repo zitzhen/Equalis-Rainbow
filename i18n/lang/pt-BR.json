@@ -80,7 +80,7 @@
     "commentSubmit": "Enviar resposta",
     "commentEmpty": "Ainda não há respostas.",
     "support": "Abraço",
-    "supportCount": "{count} pessoas enviaram um abraço",
+    "supportCount": "ainda sem abraços | {count} abraço | {count} abraços",
     "report": "Denunciar",
     "delete": "Excluir esta publicação",
     "deleteConfirm": "Depois de excluir não é possível recuperar. Quer mesmo excluir?",
