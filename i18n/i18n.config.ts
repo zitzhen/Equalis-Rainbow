@@ -33,6 +33,10 @@ export default defineI18nConfig(() => ({
       short: { year: 'numeric', month: 'long', day: 'numeric' },
       long: { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' },
     },
+    'en-US': {
+      short: { year: 'numeric', month: 'long', day: 'numeric' },
+      long: { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' },
+    },
   },
   numberFormats: {
     'zh-cn': { decimal: { style: 'decimal' }, compact: { notation: 'compact' } },
@@ -41,5 +45,6 @@ export default defineI18nConfig(() => ({
     'yue': { decimal: { style: 'decimal' }, compact: { notation: 'compact' } },
     'pt-BR': { decimal: { style: 'decimal' }, compact: { notation: 'compact' } },
     'jp': { decimal: { style: 'decimal' }, compact: { notation: 'compact' } },
+    'en-US': { decimal: { style: 'decimal' }, compact: { notation: 'compact' } },
   },
 }))
