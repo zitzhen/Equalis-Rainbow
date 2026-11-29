@@ -1,7 +1,8 @@
 {
   // Wrangler is the source of truth for the Cloudflare Pages project.
-  // Replace every placeholder below with the ids of the resources you create;
-  // docs/deployment.md walks through each command.
+  // The database and namespace ids below are already filled in; the R2 bucket is
+  // referenced by name, and BETTER_AUTH_URL still has to be set to your domain.
+  // docs/deployment.md walks through each step.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "equalis-rainbow",
   "pages_build_output_dir": "./dist",
@@ -12,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "equalis-rainbow-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "867cb30d-544e-48dd-8ac7-f76ea6953ee6",
       "migrations_dir": "migrations"
     }
   ],
@@ -27,7 +28,7 @@
   "kv_namespaces": [
     {
       "binding": "KV",
-      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+      "id": "ac224c43e8404ea68e8d629d539b7963"
     }
   ],
 

@@ -6,6 +6,10 @@ out, and the placeholders in `wrangler.jsonc` are explained where they appear.
 
 The whole thing takes about twenty minutes, most of it waiting for resources.
 
+The D1 database and the KV namespace already exist for this deployment, and their
+ids are filled in in `wrangler.jsonc`. Steps 1 and 3 below are only needed if you
+are setting up a separate instance, for example for a fork.
+
 ## What you will create
 
 | Resource               | Binding | Why                                                  |
@@ -45,8 +49,7 @@ database_name = "equalis-rainbow-db"
 database_id = "1a2b3c4d-5e6f-7890-abcd-ef1234567890"
 ```
 
-Copy the `database_id` into `wrangler.jsonc`, replacing
-`REPLACE_WITH_D1_DATABASE_ID`.
+Copy the `database_id` into the `d1_databases` entry in `wrangler.jsonc`.
 
 ## 2. Create the R2 bucket
 
@@ -67,8 +70,7 @@ accept the terms; the CLI will then work.
 npx wrangler kv namespace create equalis-rainbow-cache
 ```
 
-Copy the `id` it prints into `wrangler.jsonc`, replacing
-`REPLACE_WITH_KV_NAMESPACE_ID`.
+Copy the `id` it prints into the `kv_namespaces` entry in `wrangler.jsonc`.
 
 The cache is optional: if the binding is missing the site still works, it just
 reads the feed from D1 every time.
