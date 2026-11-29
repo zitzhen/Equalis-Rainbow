@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Moderation pages and account settings are not useful to search engines.
+Disallow: /settings
