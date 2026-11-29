@@ -92,7 +92,9 @@
     "notFoundBody": "Ela pode ter sido excluída pela pessoa que escreveu ou ocultada pela moderação.",
     "commentPosted": "Resposta publicada",
     "postDeleted": "Publicação excluída",
-    "signInToInteract": "Entre para responder"
+    "signInToInteract": "Entre para responder",
+    "fieldImages": "Imagens (opcional)",
+    "fieldImagesHint": "As fotos são reprocessadas no seu navegador para remover dados como a localização antes do envio."
   },
   "auth": {
     "signInTitle": "Entrar",

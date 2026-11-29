@@ -92,7 +92,9 @@
     "notFoundBody": "它可能已被作者刪除，或者被管理員隱藏。",
     "commentPosted": "回應已發佈",
     "postDeleted": "內容已刪除",
-    "signInToInteract": "登入後即可回應"
+    "signInToInteract": "登入後即可回應",
+    "fieldImages": "圖片（選填）",
+    "fieldImagesHint": "照片會先在你的瀏覽器重新處理，移除拍攝地點等資訊再上傳。"
   },
   "auth": {
     "signInTitle": "登入",

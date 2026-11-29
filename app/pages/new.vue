@@ -9,6 +9,7 @@ const { isSignedIn, isAnonymous, signInAnonymously } = useSession()
 const title = ref('')
 const body = ref('')
 const kind = ref<PostKind>('story')
+const images = ref<string[]>([])
 const language = ref<ContentLanguage>(isContentLanguage(locale.value) ? locale.value : 'zh-cn')
 
 const pending = ref(false)
@@ -53,6 +54,7 @@ async function publish() {
         body: body.value,
         language: language.value,
         kind: kind.value,
+        images: images.value,
       },
     })
 
@@ -153,6 +155,8 @@ useHead({ title: () => `${t('post.newTitle')} · ${t('common.appName')}` })
           </button>
         </div>
       </fieldset>
+
+      <ImageUploader v-model="images" />
 
       <fieldset>
         <legend class="text-sm font-semibold">{{ t('post.fieldKind') }}</legend>

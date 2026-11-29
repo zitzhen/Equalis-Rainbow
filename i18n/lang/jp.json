@@ -92,7 +92,9 @@
     "notFoundBody": "投稿者が削除したか、管理者が非表示にした可能性があります。",
     "commentPosted": "返信を送りました",
     "postDeleted": "投稿を削除しました",
-    "signInToInteract": "ログインすると返信できます"
+    "signInToInteract": "ログインすると返信できます",
+    "fieldImages": "画像（任意）",
+    "fieldImagesHint": "写真はアップロード前にブラウザで処理し、撮影場所などの情報を取り除きます。"
   },
   "auth": {
     "signInTitle": "ログイン",

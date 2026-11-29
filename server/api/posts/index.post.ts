@@ -1,5 +1,6 @@
 import { requireUser } from '../../utils/current-user'
 import { schema, useDb } from '../../utils/db'
+import { useMediaBucket } from '../../utils/bindings'
 import { invalidateFeedCache } from '../../utils/cache'
 import { RATE_LIMITS, throttle } from '../../utils/throttle'
 import { parseBody, postInputSchema } from '../../utils/validation'
@@ -17,6 +18,21 @@ export default defineEventHandler(async (event) => {
 
   await throttle(event, `post:create:${user.id}`, RATE_LIMITS.createPost)
 
+  // Uploaded images are stored under the uploader's own prefix. Checking both the
+  // prefix and that the object exists stops someone attaching another person's
+  // image, or a key that was never uploaded.
+  const bucket = useMediaBucket(event)
+  const candidateKeys = input.images.filter(key => key.startsWith(`posts/${user.id}/`))
+
+  const verified = await Promise.all(
+    candidateKeys.map(async (key) => {
+      const object = await bucket.head(key)
+      return object ? { key, size: object.size } : null
+    }),
+  )
+
+  const images = verified.filter((entry): entry is { key: string, size: number } => entry !== null)
+
   const db = useDb(event)
   const id = crypto.randomUUID()
   const now = new Date()
@@ -33,8 +49,27 @@ export default defineEventHandler(async (event) => {
     updatedAt: now,
   })
 
+  if (images.length) {
+    await db.insert(schema.attachment).values(
+      images.map(image => ({
+        id: crypto.randomUUID(),
+        postId: id,
+        objectKey: image.key,
+        contentType: contentTypeOf(image.key),
+        byteSize: image.size,
+        createdAt: now,
+      })),
+    )
+  }
+
   await invalidateFeedCache(event)
 
   setResponseStatus(event, 201)
   return { id }
 })
+
+function contentTypeOf(key: string): string {
+  if (key.endsWith('.png')) return 'image/png'
+  if (key.endsWith('.webp')) return 'image/webp'
+  return 'image/jpeg'
+}

@@ -92,7 +92,9 @@
     "notFoundBody": "佢可能已經俾作者刪除，或者俾管理員收埋咗。",
     "commentPosted": "回應已發佈",
     "postDeleted": "內容已刪除",
-    "signInToInteract": "登入之後就可以回應"
+    "signInToInteract": "登入之後就可以回應",
+    "fieldImages": "相（可以唔加）",
+    "fieldImagesHint": "相會先喺你嘅瀏覽器重新處理，抽走拍攝地點等資料先上載。"
   },
   "auth": {
     "signInTitle": "登入",
