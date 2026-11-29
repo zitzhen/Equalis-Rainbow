@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CONTENT_LANGUAGES, LANGUAGE_LABELS, isContentLanguage, type ContentLanguage } from '~~/shared/languages'
+import { CONTENT_LANGUAGES, LANGUAGE_LABELS, contentLanguageForLocale, type ContentLanguage } from '~~/shared/languages'
 import type { PostKind } from '~~/shared/posts'
 
 const { t, locale } = useI18n()
@@ -10,7 +10,7 @@ const title = ref('')
 const body = ref('')
 const kind = ref<PostKind>('story')
 const images = ref<string[]>([])
-const language = ref<ContentLanguage>(isContentLanguage(locale.value) ? locale.value : 'zh-cn')
+const language = ref<ContentLanguage>(contentLanguageForLocale(locale.value) ?? 'zh-cn')
 
 const pending = ref(false)
 const errorMessage = ref('')
