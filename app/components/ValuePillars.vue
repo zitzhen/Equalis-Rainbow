@@ -1,31 +1,13 @@
 <script setup lang="ts">
-const pillars = [
-  {
-    key: 'prejudice',
-    title: 'Refuse prejudice',
-    body: 'Do not judge people by gender, sexuality, race, religion, disability or appearance.',
-  },
-  {
-    key: 'understanding',
-    title: 'Listen and accept',
-    body: 'Learn about differences and try to understand another person’s experience.',
-  },
-  {
-    key: 'equality',
-    title: 'Equal treatment',
-    body: 'Everyone deserves the same rights and chances, whatever their identity.',
-  },
-  {
-    key: 'support',
-    title: 'Kindness and support',
-    body: 'Stand with people who are treated unfairly and pass warmth forward.',
-  },
-  {
-    key: 'speak',
-    title: 'Speak up',
-    body: 'When discrimination happens, do not stay silent and do not look away.',
-  },
-]
+const { t } = useI18n()
+
+const pillars = computed(() => [
+  { key: 'prejudice', title: t('home.pillar1Title'), body: t('home.pillar1Body') },
+  { key: 'understanding', title: t('home.pillar2Title'), body: t('home.pillar2Body') },
+  { key: 'equality', title: t('home.pillar3Title'), body: t('home.pillar3Body') },
+  { key: 'support', title: t('home.pillar4Title'), body: t('home.pillar4Body') },
+  { key: 'speak', title: t('home.pillar5Title'), body: t('home.pillar5Body') },
+])
 </script>
 
 <template>

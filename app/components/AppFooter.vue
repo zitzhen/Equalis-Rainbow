@@ -1,3 +1,8 @@
+<script setup lang="ts">
+const { t } = useI18n()
+const localePath = useLocalePath()
+</script>
+
 <template>
   <footer class="mt-20 border-t border-ink/10 bg-paper-deep/60">
     <div class="mx-auto grid w-full max-w-5xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -6,25 +11,24 @@
           Equalis-Rainbow
         </p>
         <p class="mt-2 max-w-sm text-sm text-ink-soft">
-          A place to tell what happened, to be heard, and to stand with others
-          who have been treated as less than equal.
+          {{ t('common.tagline') }}
         </p>
       </div>
 
       <div>
         <p class="text-xs font-bold uppercase tracking-widest text-ink-faint">
-          Community
+          {{ t('nav.home') }}
         </p>
         <ul class="mt-3 space-y-2 text-sm">
-          <li><NuxtLink to="/guidelines" class="hover:underline">Community guidelines</NuxtLink></li>
-          <li><NuxtLink to="/support" class="hover:underline">Where to get help</NuxtLink></li>
-          <li><NuxtLink to="/about" class="hover:underline">About this project</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/guidelines')" class="hover:underline">{{ t('nav.guidelines') }}</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/support')" class="hover:underline">{{ t('nav.support') }}</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/about')" class="hover:underline">{{ t('nav.about') }}</NuxtLink></li>
         </ul>
       </div>
 
       <div>
         <p class="text-xs font-bold uppercase tracking-widest text-ink-faint">
-          Open source
+          AGPL-3.0
         </p>
         <ul class="mt-3 space-y-2 text-sm">
           <li>
@@ -32,14 +36,14 @@
               href="https://github.com/zitzhen/Equalis-Rainbow"
               rel="noopener noreferrer"
               class="hover:underline"
-            >Source code</a>
+            >GitHub</a>
           </li>
           <li>
             <a
               href="https://www.gnu.org/licenses/agpl-3.0.html"
               rel="noopener noreferrer"
               class="hover:underline"
-            >AGPL-3.0 license</a>
+            >AGPL-3.0</a>
           </li>
         </ul>
       </div>
@@ -47,7 +51,7 @@
 
     <div class="border-t border-ink/10">
       <p class="mx-auto w-full max-w-5xl px-5 py-5 text-xs text-ink-faint">
-        No discrimination. Only respect.
+        {{ t('home.kicker') }}
       </p>
     </div>
   </footer>
