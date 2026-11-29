@@ -2,7 +2,7 @@
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
-const { user, isSignedIn, isAnonymous, signInAnonymously } = useSession()
+const { user, isSignedIn, isAnonymous, signInAnonymously, refresh } = useSession()
 
 const email = ref('')
 const password = ref('')
@@ -27,6 +27,15 @@ async function submit() {
 
     if (result.error) {
       errorMessage.value = mapError(result.error.status ?? 0, result.error.code)
+      return
+    }
+
+    // A sign-in that reports success but leaves no session behind would send the
+    // person back to a page that asks them to sign in again, which looks like the
+    // site ignoring them. Check before moving on.
+    const session = await refresh()
+    if (!session.user) {
+      errorMessage.value = t('auth.errorSignInFailed')
       return
     }
 
@@ -56,12 +65,27 @@ async function enterAnonymously() {
   }
 }
 
+/**
+ * Turns a failed sign-in into something a person can act on.
+ *
+ * An unknown address and a wrong password get the same answer from the server, on
+ * purpose: telling them apart would let anyone check whether a particular address
+ * has an account here, which is dangerous for the people this community serves.
+ * The message therefore covers both, and points at the one path that always works:
+ * continuing anonymously.
+ */
 function mapError(status: number, code?: string) {
-  if (code === 'EMAIL_NOT_VERIFIED' || code === 'INVALID_EMAIL_OR_PASSWORD' || status === 401) {
-    return t('auth.errorInvalidCredentials')
+  if (status === 429) {
+    return t('auth.errorRateLimited')
   }
   if (code === 'PASSWORD_TOO_SHORT') {
     return t('auth.errorPasswordTooShort')
+  }
+  if (code === 'INVALID_EMAIL') {
+    return t('auth.errorInvalidEmail')
+  }
+  if (code === 'EMAIL_NOT_VERIFIED' || code === 'INVALID_EMAIL_OR_PASSWORD' || status === 401) {
+    return t('auth.errorInvalidCredentials')
   }
   return t('auth.errorGeneric')
 }

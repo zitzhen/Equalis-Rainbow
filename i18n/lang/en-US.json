@@ -132,7 +132,12 @@
     "deleteCta": "Delete my account",
     "deleteConfirm": "Are you sure? This can't be undone.",
     "deleteCancel": "Keep my account",
-    "deleteDone": "Your account has been deleted. Thank you for having been here."
+    "deleteDone": "Your account has been deleted. Thank you for having been here.",
+    "errorRateLimited": "Too many attempts. Wait a minute and try again.",
+    "errorSignInFailed": "Signing in did not finish. Please try again.",
+    "sessionExpiredTitle": "Your sign-in has expired",
+    "sessionExpiredBody": "Your browser still thought you were signed in, but the server no longer recognises the session. Sign in again with the same email and nothing you posted is lost.",
+    "signInAgain": "Sign in again"
   },
   "guidelines": {
     "title": "Community guidelines",

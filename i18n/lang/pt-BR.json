@@ -135,7 +135,9 @@
     "deleteDone": "Conta excluída. Obrigado por ter estado aqui.",
     "sessionExpiredTitle": "Sua sessão parece ter expirado",
     "sessionExpiredBody": "O texto que você escreveu ainda está aberto aqui; copie-o antes de entrar de novo, porque pode se perder ao voltar.",
-    "signInAgain": "Entrar de novo"
+    "signInAgain": "Entrar de novo",
+    "errorRateLimited": "Muitas tentativas. Espere um minuto e tente de novo.",
+    "errorSignInFailed": "O acesso não foi concluído. Tente de novo."
   },
   "guidelines": {
     "title": "Diretrizes da comunidade",

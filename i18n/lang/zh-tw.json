@@ -135,7 +135,9 @@
     "deleteDone": "帳號已刪除。謝謝你曾經在這裡。",
     "sessionExpiredTitle": "登入狀態好像過期了",
     "sessionExpiredBody": "剛才打的內容還在這個頁面裡，重新登入後回來它可能已經不見了，最好先複製下來。",
-    "signInAgain": "重新登入"
+    "signInAgain": "重新登入",
+    "errorRateLimited": "嘗試次數太多了，請稍等一分鐘再試。",
+    "errorSignInFailed": "登入沒有完成，請再試一次。"
   },
   "guidelines": {
     "title": "社群守則",

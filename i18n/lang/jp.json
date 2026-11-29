@@ -135,7 +135,9 @@
     "deleteDone": "アカウントを削除しました。ここにいてくれてありがとう。",
     "sessionExpiredTitle": "ログインの有効期限が切れたようです",
     "sessionExpiredBody": "書いた内容はこのページに残っています。再度ログインして戻ると消えている可能性があるので、先にコピーしておいてください。",
-    "signInAgain": "もう一度ログイン"
+    "signInAgain": "もう一度ログイン",
+    "errorRateLimited": "試行回数が多すぎます。1分ほど待ってからもう一度お試しください。",
+    "errorSignInFailed": "ログインが完了しませんでした。もう一度お試しください。"
   },
   "guidelines": {
     "title": "コミュニティのルール",
