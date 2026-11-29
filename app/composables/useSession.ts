@@ -6,21 +6,29 @@ import type { SessionUser } from '~~/shared/types'
  * The value is fetched on the server during rendering and serialised into the
  * payload, so components read it synchronously. After signing in, signing out or
  * upgrading an anonymous account, `refresh()` pulls it again from the client.
+ *
+ * The payload entry is read with `useState`, not `useNuxtData`: `useNuxtData`
+ * returns the raw value the async data holds at the moment it is read, so a
+ * component created before a sign-in kept seeing the signed-out user for as long
+ * as it stayed mounted. `useState` is reactive, so every component that is already
+ * on screen updates when the session changes.
  */
 export function useSession() {
-  const { data } = useNuxtData<{ user: SessionUser | null }>('session')
+  const state = useState<{ user: SessionUser | null } | null>('session', () => null)
 
-  const user = computed<SessionUser | null>(() => data.value?.user ?? null)
+  const user = computed<SessionUser | null>(() => state.value?.user ?? null)
 
   const isSignedIn = computed(() => Boolean(user.value))
   const isAnonymous = computed(() => Boolean(user.value?.isAnonymous))
   const isModerator = computed(() => user.value?.role === 'moderator')
 
   async function refresh() {
-    const result = await $fetch<{ user: SessionUser | null }>('/api/session')
-    if (data.value !== undefined) {
-      data.value = result
-    }
+    const result = await $fetch<{ user: SessionUser | null }>('/api/session', {
+      // The session is owned by the server, so a stale client-side cache must
+      // never answer this question.
+      headers: { 'cache-control': 'no-cache' },
+    })
+    state.value = result
     return result
   }
 
@@ -38,7 +46,7 @@ export function useSession() {
   }
 
   return {
-    data,
+    data: state,
     user,
     isSignedIn,
     isAnonymous,
