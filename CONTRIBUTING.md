@@ -8,7 +8,7 @@ trying to build.
 
 You do not have to write code to make this better.
 
-- **Translations and wording.** The site speaks six locales, and every one of them
+- **Translations and wording.** The site speaks seven locales, and every one of them
   was written by a person, not a machine. If a phrase sounds stiff or wrong, that is
   a bug.
 - **Accessibility.** Keyboard navigation, screen readers, contrast, text size — all
@@ -93,11 +93,16 @@ Never edit a migration that has already been applied. Add a new one instead.
 ## Translations
 
 Each locale is a JSON file in `i18n/lang/`. Every file has the same keys; if you add
-a key, add it to all six. When a translation is uncertain, it is better to leave a
+a key, add it to all seven. When a translation is uncertain, it is better to leave a
 comment in the pull request than to guess silently.
 
 The `jp` locale uses the code `jp` in URLs, with `ja` as the BCP-47 language tag, so
-that existing links keep working.
+that existing links keep working. Other locales use their BCP-47 tag as the code
+(for example `en-US`). Adding a locale touches three places: a JSON file in
+`i18n/lang/`, an entry in the `locales` list in `nuxt.config.ts`, and its date and
+number formats in `i18n/i18n.config.ts`. If the locale should also be offered as a
+*post* language, add it to `CONTENT_LANGUAGES` and `LANGUAGE_LABELS` in
+`shared/languages.ts`.
 
 ## Design
 
