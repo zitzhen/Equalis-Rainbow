@@ -126,7 +126,13 @@
     "errorPasswordTooShort": "パスワードは 8 文字以上にしてください。",
     "errorEmailTaken": "このメールアドレスは登録済みです。ログインしてみてください。",
     "errorInvalidCredentials": "メールアドレスかパスワードが違います。",
-    "errorGeneric": "問題が起きました。しばらくしてからもう一度お試しください。"
+    "errorGeneric": "問題が起きました。しばらくしてからもう一度お試しください。",
+    "dangerTitle": "アカウントの削除",
+    "dangerBody": "削除すると、投稿・コメント・ハグ・通報がすべて消え、アップロードした画像もストレージから削除されます。この操作は取り消せません。",
+    "deleteCta": "アカウントを削除する",
+    "deleteConfirm": "本当に削除しますか？この操作は取り消せません。",
+    "deleteCancel": "アカウントを残す",
+    "deleteDone": "アカウントを削除しました。ここにいてくれてありがとう。"
   },
   "guidelines": {
     "title": "コミュニティのルール",

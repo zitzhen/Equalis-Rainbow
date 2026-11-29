@@ -1,9 +1,12 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { user, isSignedIn, isAnonymous, isModerator, signOut } = useSession()
+const { user, isSignedIn, isAnonymous, isModerator, signOut, refresh } = useSession()
 
 const pending = ref(false)
+const confirming = ref(false)
+const deleted = ref(false)
+const errorMessage = ref('')
 
 async function handleSignOut() {
   pending.value = true
@@ -16,7 +19,28 @@ async function handleSignOut() {
   }
 }
 
-useHead({ title: () => `${t('nav.settings')} · ${t('common.appName')}` })
+async function deleteAccount() {
+  pending.value = true
+  errorMessage.value = ''
+
+  try {
+    await $fetch('/api/me', { method: 'DELETE' })
+    deleted.value = true
+    confirming.value = false
+    await refresh()
+  }
+  catch {
+    errorMessage.value = t('auth.errorGeneric')
+  }
+  finally {
+    pending.value = false
+  }
+}
+
+useHead(() => ({
+  title: `${t('nav.settings')} · ${t('common.appName')}`,
+  meta: [{ name: 'robots', content: 'noindex' }],
+}))
 </script>
 
 <template>
@@ -25,7 +49,16 @@ useHead({ title: () => `${t('nav.settings')} · ${t('common.appName')}` })
       {{ t('nav.settings') }}
     </h1>
 
-    <div v-if="!isSignedIn" class="card mt-8 p-6">
+    <div v-if="deleted" class="card mt-8 p-6">
+      <p class="font-display text-lg">
+        {{ t('auth.deleteDone') }}
+      </p>
+      <NuxtLink :to="localePath('/')" class="btn-quiet mt-4 text-sm">
+        {{ t('errors.backHome') }}
+      </NuxtLink>
+    </div>
+
+    <div v-else-if="!isSignedIn" class="card mt-8 p-6">
       <p class="text-sm text-ink-soft">
         {{ t('auth.anonymousLead') }}
       </p>
@@ -67,6 +100,39 @@ useHead({ title: () => `${t('nav.settings')} · ${t('common.appName')}` })
           <button type="button" class="btn-quiet text-sm" :disabled="pending" @click="handleSignOut">
             {{ t('nav.signOut') }}
           </button>
+        </div>
+      </section>
+
+      <section class="mt-8 rounded-lg border-2 border-accent/40 p-6">
+        <h2 class="text-lg text-accent">
+          {{ t('auth.dangerTitle') }}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+          {{ t('auth.dangerBody') }}
+        </p>
+
+        <p v-if="errorMessage" role="alert" class="mt-3 text-sm font-semibold text-accent">
+          {{ errorMessage }}
+        </p>
+
+        <div v-if="!confirming" class="mt-5">
+          <button type="button" class="btn-accent text-sm" @click="confirming = true">
+            {{ t('auth.deleteCta') }}
+          </button>
+        </div>
+
+        <div v-else class="mt-5 rounded-lg bg-accent/5 p-4">
+          <p class="text-sm font-semibold">
+            {{ t('auth.deleteConfirm') }}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button type="button" class="btn-accent text-sm" :disabled="pending" @click="deleteAccount">
+              {{ pending ? t('common.loading') : t('auth.deleteCta') }}
+            </button>
+            <button type="button" class="btn-quiet text-sm" :disabled="pending" @click="confirming = false">
+              {{ t('auth.deleteCancel') }}
+            </button>
+          </div>
         </div>
       </section>
     </template>

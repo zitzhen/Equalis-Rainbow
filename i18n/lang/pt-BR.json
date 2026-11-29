@@ -126,7 +126,13 @@
     "errorPasswordTooShort": "A senha precisa ter pelo menos 8 caracteres.",
     "errorEmailTaken": "Este e-mail já está registrado. Tente entrar.",
     "errorInvalidCredentials": "E-mail ou senha incorretos.",
-    "errorGeneric": "Algo deu errado. Tente de novo mais tarde."
+    "errorGeneric": "Algo deu errado. Tente de novo mais tarde.",
+    "dangerTitle": "Excluir a conta",
+    "dangerBody": "Ao excluir, suas publicações, comentários, abraços e denúncias desaparecem junto, e as imagens enviadas são removidas do armazenamento. Esta ação não pode ser desfeita.",
+    "deleteCta": "Excluir minha conta",
+    "deleteConfirm": "Tem certeza? Esta ação não pode ser desfeita.",
+    "deleteCancel": "Manter a conta",
+    "deleteDone": "Conta excluída. Obrigado por ter estado aqui."
   },
   "guidelines": {
     "title": "Diretrizes da comunidade",

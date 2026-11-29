@@ -126,7 +126,13 @@
     "errorPasswordTooShort": "密碼至少需要 8 個字元。",
     "errorEmailTaken": "這個電子郵件已經註冊過了，試試直接登入。",
     "errorInvalidCredentials": "電子郵件或密碼不正確。",
-    "errorGeneric": "出了點問題，請稍後再試。"
+    "errorGeneric": "出了點問題，請稍後再試。",
+    "dangerTitle": "刪除帳號",
+    "dangerBody": "刪除後，你的貼文、留言、抱抱和檢舉會一併消失，上傳的圖片也會從儲存中刪除。這個操作無法復原。",
+    "deleteCta": "刪除我的帳號",
+    "deleteConfirm": "確定要刪除嗎？這個操作無法復原。",
+    "deleteCancel": "保留帳號",
+    "deleteDone": "帳號已刪除。謝謝你曾經在這裡。"
   },
   "guidelines": {
     "title": "社群守則",
