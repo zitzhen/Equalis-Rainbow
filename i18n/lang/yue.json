@@ -111,7 +111,7 @@
     "signUp": "註冊",
     "or": "或者",
     "anonymousTitle": "先匿名入嚟",
-    "anonymousLead": "唔需要電郵，亦唔需要密碼。你可以先發帖、留言，之後再決定要唔要將匿名身份升級成正式帳號。",
+    "anonymousLead": "唔使電郵，唔使密碼。你可以先出帖、留言，之後再決定要唔要將匿名身份升級做正式帳號。",
     "continueAnonymously": "以匿名身份進入",
     "haveAccount": "已經有帳號？",
     "noAccount": "仲未有帳號？",
@@ -132,7 +132,10 @@
     "deleteCta": "刪除我嘅帳號",
     "deleteConfirm": "確定要刪除嗎？呢個動作冇得返轉頭。",
     "deleteCancel": "保留帳號",
-    "deleteDone": "帳號已經刪除。多謝你曾經喺度。"
+    "deleteDone": "帳號已經刪除。多謝你曾經喺度。",
+    "sessionExpiredTitle": "登入狀態好似過咗期",
+    "sessionExpiredBody": "頭先打嘅嘢仲喺呢一頁，重新登入之後返嚟可能已經冇咗，最好先抄低。",
+    "signInAgain": "重新登入"
   },
   "guidelines": {
     "title": "社群守則",

@@ -111,7 +111,7 @@
     "signUp": "Criar conta",
     "or": "ou",
     "anonymousTitle": "Entrar anonimamente",
-    "anonymousLead": "Sem e-mail e sem senha. Você pode publicar e comentar agora e decidir depois se quer transformar a identidade anônima em uma conta de verdade.",
+    "anonymousLead": "Sem e-mail e sem senha. Você pode publicar e comentar primeiro e decidir depois se quer transformar a identidade anônima em uma conta permanente.",
     "continueAnonymously": "Continuar anonimamente",
     "haveAccount": "Já tem uma conta?",
     "noAccount": "Ainda não tem conta?",
@@ -132,7 +132,10 @@
     "deleteCta": "Excluir minha conta",
     "deleteConfirm": "Tem certeza? Esta ação não pode ser desfeita.",
     "deleteCancel": "Manter a conta",
-    "deleteDone": "Conta excluída. Obrigado por ter estado aqui."
+    "deleteDone": "Conta excluída. Obrigado por ter estado aqui.",
+    "sessionExpiredTitle": "Sua sessão parece ter expirado",
+    "sessionExpiredBody": "O texto que você escreveu ainda está aberto aqui; copie-o antes de entrar de novo, porque pode se perder ao voltar.",
+    "signInAgain": "Entrar de novo"
   },
   "guidelines": {
     "title": "Diretrizes da comunidade",

@@ -132,7 +132,10 @@
     "deleteCta": "刪除我的帳號",
     "deleteConfirm": "確定要刪除嗎？這個操作無法復原。",
     "deleteCancel": "保留帳號",
-    "deleteDone": "帳號已刪除。謝謝你曾經在這裡。"
+    "deleteDone": "帳號已刪除。謝謝你曾經在這裡。",
+    "sessionExpiredTitle": "登入狀態好像過期了",
+    "sessionExpiredBody": "剛才打的內容還在這個頁面裡，重新登入後回來它可能已經不見了，最好先複製下來。",
+    "signInAgain": "重新登入"
   },
   "guidelines": {
     "title": "社群守則",

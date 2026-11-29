@@ -1,4 +1,4 @@
-import { and, desc, eq, lt, sql } from 'drizzle-orm'
+import { and, desc, eq, sql } from 'drizzle-orm'
 import type { ContentLanguage } from '../../shared/languages'
 import type { PostAuthor, PostSummary } from '../../shared/posts'
 import { decodeCursor, encodeCursor } from '../../shared/cursor'
@@ -137,4 +137,3 @@ export function toFeedPage(rows: RawPostRow[], limit: number) {
 /** Ordering shared by every feed query. */
 export const feedOrder = [desc(schema.post.createdAt), desc(schema.post.id)]
 
-export { lt }

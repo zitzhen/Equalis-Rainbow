@@ -4,7 +4,7 @@ import type { PostKind } from '~~/shared/posts'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { isSignedIn, isAnonymous, signInAnonymously } = useSession()
+const { isSignedIn, isAnonymous, signInAnonymously, refresh } = useSession()
 
 const title = ref('')
 const body = ref('')
@@ -14,6 +14,7 @@ const language = ref<ContentLanguage>(isContentLanguage(locale.value) ? locale.v
 
 const pending = ref(false)
 const errorMessage = ref('')
+const sessionExpired = ref(false)
 
 const kinds = computed(() => [
   { value: 'story' as PostKind, label: t('post.kindStory') },
@@ -44,6 +45,7 @@ async function publish() {
   }
 
   errorMessage.value = ''
+  sessionExpired.value = false
   pending.value = true
 
   try {
@@ -64,11 +66,18 @@ async function publish() {
     const status = (error as { statusCode?: number }).statusCode
     const message = (error as { statusMessage?: string }).statusMessage
 
+    if (status === 401) {
+      // The browser believed it was signed in but the server did not recognise
+      // the session: the cookie expired, or the person switched browsers. Say so
+      // and offer a way back in instead of a bare "sign in to continue".
+      sessionExpired.value = true
+      await refresh()
+      return
+    }
+
     errorMessage.value = status === 429
       ? t('errors.rateLimited')
-      : status === 401
-        ? t('errors.unauthorized')
-        : (message || t('errors.serverBody'))
+      : (message || t('errors.serverBody'))
   }
   finally {
     pending.value = false
@@ -92,18 +101,29 @@ useHead({ title: () => `${t('post.newTitle')} · ${t('common.appName')}` })
     </p>
 
     <div v-if="!isSignedIn" class="card mt-6 p-6">
-      <p class="font-display text-base">
-        {{ t('auth.anonymousTitle') }}
-      </p>
-      <p class="mt-1.5 text-sm text-ink-soft">
-        {{ t('auth.anonymousLead') }}
-      </p>
+      <template v-if="sessionExpired">
+        <p class="font-display text-base text-accent">
+          {{ t('auth.sessionExpiredTitle') }}
+        </p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">
+          {{ t('auth.sessionExpiredBody') }}
+        </p>
+      </template>
+      <template v-else>
+        <p class="font-display text-base">
+          {{ t('auth.anonymousTitle') }}
+        </p>
+        <p class="mt-1.5 text-sm text-ink-soft">
+          {{ t('auth.anonymousLead') }}
+        </p>
+      </template>
+
       <div class="mt-4 flex flex-wrap gap-3">
         <button type="button" class="btn-accent text-sm" :disabled="pending" @click="startAnonymously">
           {{ t('auth.continueAnonymously') }}
         </button>
         <NuxtLink :to="localePath('/login')" class="btn-quiet text-sm">
-          {{ t('auth.signIn') }}
+          {{ sessionExpired ? t('auth.signInAgain') : t('auth.signIn') }}
         </NuxtLink>
       </div>
     </div>
@@ -179,7 +199,22 @@ useHead({ title: () => `${t('post.newTitle')} · ${t('common.appName')}` })
         {{ t('post.anonymousAuthor') }} · {{ t('auth.anonymousLead') }}
       </p>
 
-      <p v-if="errorMessage" role="alert" class="text-sm font-semibold text-accent">
+      <div v-if="sessionExpired" role="alert" class="rounded-lg border border-accent/40 bg-accent/5 p-4">
+        <p class="text-sm font-semibold text-accent">
+          {{ t('auth.sessionExpiredTitle') }}
+        </p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">
+          {{ t('auth.sessionExpiredBody') }}
+        </p>
+        <NuxtLink
+          :to="localePath('/login')"
+          class="btn-accent mt-3 text-sm"
+        >
+          {{ t('auth.signInAgain') }}
+        </NuxtLink>
+      </div>
+
+      <p v-else-if="errorMessage" role="alert" class="text-sm font-semibold text-accent">
         {{ errorMessage }}
       </p>
 
