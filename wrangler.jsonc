@@ -1,0 +1,38 @@
+{
+  // Wrangler is the source of truth for the Cloudflare Pages project.
+  // Replace every placeholder below with the ids of the resources you create;
+  // docs/deployment.md walks through each command.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "equalis-rainbow",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "equalis-rainbow-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "equalis-rainbow-media"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+    }
+  ],
+
+  "vars": {
+    // Set BETTER_AUTH_SECRET as an encrypted secret, never here.
+    "BETTER_AUTH_URL": "https://REPLACE_WITH_YOUR_DOMAIN"
+  }
+}

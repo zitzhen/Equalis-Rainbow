@@ -1,0 +1,12 @@
+# Copy this file to .dev.vars for local development.
+# Wrangler reads it when the development server starts, and nitro-cloudflare-dev
+# passes the values to the Nitro runtime.
+#
+# Never commit the real .dev.vars file.
+
+# Signs session cookies. Generate one with: openssl rand -base64 32
+BETTER_AUTH_SECRET="replace-with-a-random-32-byte-secret"
+
+# Origin used to validate auth requests. For local development this is the port
+# the dev server listens on.
+BETTER_AUTH_URL="http://localhost:3000"
