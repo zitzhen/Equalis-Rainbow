@@ -18,6 +18,19 @@ export function createAuth(env: CloudflareBindings) {
   return betterAuth({
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
+    /**
+     * Origins allowed to start an auth request.
+     *
+     * The deployed origin is always trusted through `baseURL`. The list here
+     * covers the addresses a person can reach the same deployment on while
+     * developing or previewing it: the local dev server, which runs on a port of
+     * its own, and `wrangler pages dev`, which serves the build over plain http.
+     */
+    trustedOrigins: [
+      'https://equalis-rainbow.zitzhen.cn',
+      'http://localhost:3000',
+      'http://localhost:8788',
+    ],
     database: drizzleAdapter(db, {
       provider: 'sqlite',
       schema,
