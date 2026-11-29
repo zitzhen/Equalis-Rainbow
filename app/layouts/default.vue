@@ -32,7 +32,9 @@ useHead(() => ({
     { rel: 'preload', as: 'image', href: '/og-image.png' },
   ],
   meta: [
-    ...(head.value.meta ?? []),
+    ...(head.value.meta ?? []).filter(meta => meta.property !== 'og:url'),
+    // The i18n module emits a relative og:url; social platforms need an absolute one.
+    { property: 'og:url', content: canonicalUrl.value },
     { property: 'og:image', content: `${config.public.siteUrl}/og-image.png` },
     { name: 'twitter:card', content: 'summary_large_image' },
   ],
