@@ -71,8 +71,8 @@ async function enterAnonymously() {
  * An unknown address and a wrong password get the same answer from the server, on
  * purpose: telling them apart would let anyone check whether a particular address
  * has an account here, which is dangerous for the people this community serves.
- * The message therefore covers both, and points at the one path that always works:
- * continuing anonymously.
+ * The message therefore covers both, and the page keeps the anonymous entry right
+ * below the form, which is the option that always works.
  */
 function mapError(status: number, code?: string) {
   if (status === 429) {
