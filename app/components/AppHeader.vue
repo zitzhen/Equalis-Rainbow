@@ -13,14 +13,17 @@ const navItems = computed(() => [
 
 <template>
   <header class="sticky top-0 z-30 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
+    <PrideStripes :thickness="4" class="pointer-events-none absolute inset-x-0 top-0" />
     <div class="mx-auto flex h-16 w-full max-w-5xl items-center gap-3 px-5">
       <NuxtLink
         :to="localePath('/')"
         class="flex shrink-0 items-center gap-2.5"
         :aria-label="t('common.appName')"
       >
-        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ink">
-          <RainbowArc :width="22" />
+        <span class="pride-ring inline-flex shrink-0 rounded-full">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ink">
+            <RainbowArc :width="22" />
+          </span>
         </span>
         <span class="hidden font-display text-lg tracking-tight sm:inline">Equalis-Rainbow</span>
       </NuxtLink>

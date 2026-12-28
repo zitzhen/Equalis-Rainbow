@@ -37,6 +37,30 @@
 }
 
 @layer base {
+  :root {
+    /* The six rainbow bands as one gradient; used for card edges, the quote
+       rule and any other accent that should carry the whole flag. */
+    --pride-stripes: linear-gradient(
+      90deg,
+      var(--color-rainbow-red) 0 16.667%,
+      var(--color-rainbow-orange) 0 33.333%,
+      var(--color-rainbow-yellow) 0 50%,
+      var(--color-rainbow-green) 0 66.667%,
+      var(--color-rainbow-blue) 0 83.333%,
+      var(--color-rainbow-violet) 0 100%
+    );
+
+    --pride-stripes-vertical: linear-gradient(
+      180deg,
+      var(--color-rainbow-red) 0 16.667%,
+      var(--color-rainbow-orange) 0 33.333%,
+      var(--color-rainbow-yellow) 0 50%,
+      var(--color-rainbow-green) 0 66.667%,
+      var(--color-rainbow-blue) 0 83.333%,
+      var(--color-rainbow-violet) 0 100%
+    );
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -157,6 +181,52 @@
     border: 1.5px solid rgb(27 27 27 / 0.14);
     background-color: rgb(255 253 246 / 0.75);
     box-shadow: var(--shadow-card);
+  }
+
+  /* Six-band ring around the logo mark. */
+  .pride-ring {
+    padding: 2px;
+    border-radius: 9999px;
+    background: conic-gradient(
+      var(--color-rainbow-red),
+      var(--color-rainbow-orange),
+      var(--color-rainbow-yellow),
+      var(--color-rainbow-green),
+      var(--color-rainbow-blue),
+      var(--color-rainbow-violet),
+      var(--color-rainbow-red)
+    );
+  }
+
+  /* A card that reveals the six rainbow bands along its top edge on hover or
+     keyboard focus, so the community's stand stays visible without shouting. */
+  .pride-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pride-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background-image: var(--pride-stripes);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms ease;
+  }
+
+  .pride-card:hover::before,
+  .pride-card:focus-within::before {
+    transform: scaleX(1);
+  }
+
+  /* Quote rule that runs through the rainbow instead of a single accent. */
+  .pride-rule {
+    background-image: var(--pride-stripes-vertical);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 5px 100%;
   }
 
   .field {

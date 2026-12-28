@@ -74,12 +74,22 @@ useHead(() => ({
 <template>
   <div>
     <section class="relative overflow-hidden">
-      <div class="pointer-events-none absolute -right-24 -top-24 w-[520px] opacity-70">
+      <div class="pointer-events-none absolute -right-24 -top-24 w-[520px] opacity-90">
         <RainbowArc :width="520" faded />
       </div>
 
       <div class="mx-auto w-full max-w-5xl px-5 pb-12 pt-14 sm:pt-20">
-        <p class="text-xs font-bold uppercase tracking-[0.22em] text-accent">
+        <p class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/70 px-3 py-1 text-xs font-bold text-ink">
+          <span
+            class="inline-flex h-3.5 w-5 shrink-0 overflow-hidden rounded-[2px] border border-ink/20"
+            aria-hidden="true"
+          >
+            <PrideStripes direction="vertical" />
+          </span>
+          {{ t('pride.badge') }}
+        </p>
+
+        <p class="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-accent">
           {{ t('home.kicker') }}
         </p>
 
@@ -109,6 +119,8 @@ useHead(() => ({
         </p>
       </div>
     </section>
+
+    <PrideStatement />
 
     <section id="stories" class="mx-auto w-full max-w-5xl scroll-mt-20 px-5 py-12">
       <div class="flex flex-wrap items-end justify-between gap-4">
@@ -156,7 +168,7 @@ useHead(() => ({
 
       <ul v-else class="mt-8 space-y-4">
         <li v-for="post in posts" :key="post.id">
-          <article class="card p-5 transition-shadow hover:shadow-raised">
+          <article class="card pride-card p-5 transition-shadow hover:shadow-raised">
             <div class="flex flex-wrap items-center gap-2 text-xs text-ink-faint">
               <span class="rounded-full bg-ink/8 px-2 py-0.5 font-semibold">
                 {{ LANGUAGE_LABELS[post.language] ?? post.language }}
@@ -209,7 +221,7 @@ useHead(() => ({
     </section>
 
     <section class="mx-auto w-full max-w-5xl px-5 py-16">
-      <blockquote class="max-w-3xl border-l-4 border-accent pl-5">
+      <blockquote class="pride-rule max-w-3xl pl-5">
         <p class="font-display text-xl leading-snug sm:text-2xl">
           {{ t('home.quote') }}
         </p>

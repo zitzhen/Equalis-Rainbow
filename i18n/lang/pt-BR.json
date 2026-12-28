@@ -59,6 +59,16 @@
     "emptyBody": "Se você quiser, pode ser a primeira pessoa a falar.",
     "emptyCta": "Escrever a primeira história"
   },
+  "pride": {
+    "badge": "Contra a discriminação contra pessoas LGBT+",
+    "eyebrow": "Nossa posição",
+    "title": "Não importa quem você é nem quem você ama: há lugar para você aqui.",
+    "body": "A Equalis-Rainbow se opõe firmemente à discriminação contra lésbicas, gays, bissexuais, pessoas trans e todas as pessoas de sexualidade e gênero dissidentes. Você não precisa provar sua identidade nem pedir desculpas por ela.",
+    "orientation": "Orientação sexual",
+    "identity": "Identidade de gênero",
+    "expression": "Expressão de gênero",
+    "cta": "Ler as diretrizes da comunidade"
+  },
   "post": {
     "newTitle": "Conte o que aconteceu",
     "newLead": "Escreva com calma, não precisa terminar de uma vez. Você pode voltar depois para editar ou excluir o que publicou.",

@@ -5,6 +5,7 @@ const localePath = useLocalePath()
 
 <template>
   <footer class="mt-20 border-t border-ink/10 bg-paper-deep/60">
+    <PrideStripes :thickness="5" />
     <div class="mx-auto grid w-full max-w-5xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
       <div class="sm:col-span-2">
         <p class="font-display text-base">
@@ -13,6 +14,18 @@ const localePath = useLocalePath()
         <p class="mt-2 max-w-sm text-sm text-ink-soft">
           {{ t('common.tagline') }}
         </p>
+        <NuxtLink
+          :to="`${localePath('/about')}#pride`"
+          class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:underline"
+        >
+          <span
+            class="inline-flex h-3.5 w-5 shrink-0 overflow-hidden rounded-[2px] border border-ink/20"
+            aria-hidden="true"
+          >
+            <PrideStripes direction="vertical" />
+          </span>
+          {{ t('pride.badge') }}
+        </NuxtLink>
       </div>
 
       <div>

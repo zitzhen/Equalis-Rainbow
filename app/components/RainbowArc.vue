@@ -53,6 +53,6 @@ const bands = [
 }
 
 .rainbow-arc--faded {
-  opacity: 0.28;
+  opacity: 0.38;
 }
 </style>
